@@ -91,7 +91,7 @@ exports.sendOTP = async (req, res) => {
               <h2 style="color: #333;">Hi there 👋</h2>
               <p style="font-size: 16px; color: #555;">Your One-Time Password (OTP) for verification is:</p>
               <div style="text-align: center; margin: 30px 0;">
-                <span style="font-size: 32px; font-weight: bold; letter-spacing: 8px; background: #e6f4ff; padding: 10px 20px; border-radius: 8px; color: #007bff;">${OTP}</span>
+                <span style="font-size: 32px; font-weight: bold; letter-spacing: 8px; background: #e6f4ff; padding: 10px 20px; border-radius: 8px; color: #007bff;">{{OTP}}</span>
               </div>
               <p style="font-size: 14px; color: #777;">This OTP is valid for 5 minutes. Please do not share it with anyone.</p>
               <hr style="margin: 20px 0;">
