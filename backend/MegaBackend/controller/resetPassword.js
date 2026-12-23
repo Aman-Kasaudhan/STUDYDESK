@@ -1,7 +1,11 @@
 //  const User = require("../model/user");  // <-- match your folder + lowercase "user.js"
-// const bcrypt = require("bcrypt");
+const bcrypt = require("bcrypt");
 // const crypto = require("crypto");
 // const mailSender = require("../util/mailSender");
+
+const User = require("../model/user");
+const crypto = require("crypto");
+const { mailSender } = require("../util/mailSender");
 
 // // ====================================================================
 // // STEP 1: Generate reset token & send mail
@@ -59,68 +63,66 @@
 // // ====================================================================
 // // STEP 2: Reset password using token
 // // ====================================================================
-// exports.resetPassword = async (req, res) => {
-//   try {
-//     const { password, confirmPassword, token } = req.body;
+exports.resetPassword = async (req, res) => {
+  try {
+    const { password, confirmPassword, token } = req.body;
 
-//     // 1. Passwords must match
-//     if (password !== confirmPassword) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Password and Confirm Password do not match",
-//       });
-//     }
+    // 1. Passwords must match
+    if (password !== confirmPassword) {
+      return res.status(400).json({
+        success: false,
+        message: "Password and Confirm Password do not match",
+      });
+    }
 
-//     // 2. Find user by token
-//     const userDetail = await User.findOne({ token });
-//     if (!userDetail) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Invalid token",
-//       });
-//     }
+    // 2. Find user by token
+    const userDetail = await User.findOne({ token });
+    if (!userDetail) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid token",
+      });
+    }
 
-//     // 3. Check token expiry
-//     if (userDetail.resetPasswordExpiry < Date.now()) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Token expired. Please generate a new one.",
-//       });
-//     }
+    // 3. Check token expiry
+    if (userDetail.resetPasswordExpiry < Date.now()) {
+      return res.status(400).json({
+        success: false,
+        message: "Token expired. Please generate a new one.",
+      });
+    }
 
-//     // 4. Hash new password
-//     const hashPassword = await bcrypt.hash(password, 10);
+    // 4. Hash new password
+    const hashPassword = await bcrypt.hash(password, 10);
 
-//     // 5. Update user password + clear token
-//     await User.findOneAndUpdate(
-//       {token},
-//       { 
-//         password: hashPassword,
-//         token: null,
-//         resetPasswordExpiary: null,
-//       },
-//       { new: true }
-//     );
+    // 5. Update user password + clear token
+    await User.findOneAndUpdate(
+      {token},
+      { 
+        password: hashPassword,
+        token: null,
+        resetPasswordExpiary: null,
+      },
+      { new: true }
+    );
 
-//     return res.status(200).json({
-//       success: true,
-//       message: "Password reset successfully",
-//     });
-//   } catch (err) {
-//     console.error(err);
-//     return res.status(500).json({
-//       success: false,
-//       message: "Something went wrong while resetting password",
-//     });
-//   }
-// };
+    return res.status(200).json({
+      success: true,
+      message: "Password reset successfully",
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({
+      success: false,
+      message: "Something went wrong while resetting password",
+    });
+  }
+};
 
 
 
  
-const User = require("../model/user");
-const crypto = require("crypto");
-const { mailSender } = require("../util/mailSender");
+
 
 exports.resetPasswordToken = async (req, res) => {
   try {
