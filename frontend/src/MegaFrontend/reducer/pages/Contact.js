@@ -15,7 +15,7 @@ function ContactUs() {
     message: "",
   });
   const dispatch =useDispatch()
-// const navigate=useNavigate()
+const navigate=useNavigate()
   function changeHandler(e) {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -31,6 +31,7 @@ async function submitHandler(e) {
     await axios.post(`${process.env.REACT_APP_BASE_URL}/contact/send/whatsapp`, formData);
 
     toast.success("Message sent successfully!");
+   navigate("/")
     dispatch(hideLoader())
   } catch (error) {
     toast.error("Failed to send message");
