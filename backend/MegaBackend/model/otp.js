@@ -34,8 +34,8 @@ async function sendOtp(email,otp){
         `;
 
               const htmlContent = otpTemplate.replace("{{OTP}}", otp);
-        const mailResponse = await mailSender(email, "Your OTP for verification", htmlContent);
-     console.log("Email sent successfully",mailResponse)
+        // const mailResponse = await mailSender(email, "Your OTP for verification", htmlContent);
+     // console.log("Email sent successfully",mailResponse)
     }
     catch(error){
         console.log("error occured while sending mail",error)
