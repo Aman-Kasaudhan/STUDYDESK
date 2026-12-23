@@ -142,7 +142,7 @@ exports.resetPasswordToken = async (req, res) => {
 
     await user.save();
 
-    const url = `${process.env.FRONTEND_URL}/update-password/${token}`;
+    const url = `https://studydesk-black.vercel.app/update-password/${token}`;
 
     const emailTemplate = `
       <div style="font-family:Arial;padding:20px">
