@@ -1,7 +1,7 @@
 import RenderSteps from './RenderSteps'
 import { useSelector } from "react-redux";
 import './AddCourse.css'
- 
+import React from "react"
 
 function AddCourse(){
  
