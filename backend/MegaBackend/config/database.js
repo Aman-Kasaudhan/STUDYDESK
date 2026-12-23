@@ -1,13 +1,16 @@
-const mongoose=require("mongoose");
+const mongoose = require("mongoose");
 require("dotenv").config();
 
-exports.connect= ()=>{
-    // to import DATABASE_URL run npm i .env in terminal
-  mongoose.connect(process.env.DATABASE_URL,{
-         useNewUrlParser:true,
-    useUnifiedTopology:true
-    })
-    .then(()=>{console.log("✅ db Connection establish successfully")})
-.catch((error)=>{console.log("kuch error hai");
-     process.exit(1);});
-}
+exports.connect = async () => {
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is missing. Add it to the backend environment variables.");
+  }
+
+  try {
+    await mongoose.connect(process.env.DATABASE_URL);
+    console.log("Database connection established successfully");
+  } catch (error) {
+    console.error("Database connection failed:", error);
+    throw error;
+  }
+};
