@@ -46,7 +46,7 @@ const { token } = useParams();
 
       try {
 
-       await axios.post(`${process.env.REACT_APP_BASE_URL}/auth/resetPasswordToken`, {
+       await axios.post(`${process.env.REACT_APP_BASE_URL}/auth/resetPassword`, {
   password,
   confirmPassword: confirmpassword,  // match backend field
   token
