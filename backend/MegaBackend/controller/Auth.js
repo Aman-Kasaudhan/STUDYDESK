@@ -101,7 +101,7 @@ exports.sendOTP = async (req, res) => {
         `;
 
   // const htmlContent = 
-    otpTemplate.replace("{{OTP}}", otp);
+    emailTemplate.replace("{{OTP}}", otp);
     await mailSender(
   email,
   "Your OTP for StudyDesk Verification",
