@@ -18,7 +18,7 @@ const dispatch=useDispatch()
     const fetchCategoryData = async () => {
       try {
         const res = await axios.post(
-          ${process.env.REACT_APP_BASE_URL}/course/getCourseDetail
+          ${process.env.REACT_APP_BASE_URL}/course/getCourseDetail,
           { courseID: id }
         );
 
