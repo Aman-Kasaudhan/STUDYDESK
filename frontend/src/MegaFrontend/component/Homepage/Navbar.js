@@ -54,7 +54,7 @@ return(
             <div className='Navbar71'>
 
               <nav className='Navbar72'>
-            <Link to='/' className='studyImage'>StudyNotion</Link>
+            <Link to='/' className='studyImage'>StudyDesk</Link>
                 <div className='Navbar73'>
                     {
                     NavbarLink.map( (link,index)=>{
